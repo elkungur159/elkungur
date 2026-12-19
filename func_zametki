@@ -1,3 +1,11 @@
+def show_note():
+    #получаем текст из заметки с выделенным названием и отображаем его в поле редактирования
+    key = list_notes.selectedItems()[0].text()
+    print(key)
+    field_text.setText(notes[key]["текст"])
+    list_tags.clear()
+    list_tags.addItems(notes[key]["теги"])
+    
 def add_note():
     note_name, ok = QInputDialog.getText(notes_win, "Добавить заметку", "Название заметки: ")
     if ok and note_name != "":
